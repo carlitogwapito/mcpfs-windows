@@ -4,7 +4,7 @@ Use the Windows x64 archive and its SHA-256 checksum from the publisher.
 Check the archive's SHA-256 in PowerShell before extracting it:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\mcpfs-win-0.3.0-windows-x64.zip
+Get-FileHash -Algorithm SHA256 .\mcpfs-win-0.3.1-windows-x64.zip
 ```
 
 Open the extracted folder in PowerShell. The example is built into the
@@ -13,6 +13,7 @@ executable, so it does not need Rust, an account, or an internet connection.
 ```powershell
 $out = 'demo-' + [guid]::NewGuid().ToString('N')
 .\mcpfs-win.exe demo $out
+.\mcpfs-win.exe verify $out
 .\mcpfs-win.exe search $out keyword
 .\mcpfs-win.exe read $out tool search_public_docs
 ```
