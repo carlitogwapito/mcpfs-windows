@@ -1,14 +1,18 @@
 # MCPFS for Windows
 
-![MCPFS for Windows: discover, verify, and share approved catalog metadata.](docs/assets/cover.svg)
+![MCPFS for Windows: inspect MCP catalogs as ordinary files.](docs/assets/cover.svg)
 
 [Download Windows x64](https://github.com/carlitogwapito/mcpfs-windows/releases/download/v0.3.0/mcpfs-win-0.3.0-windows-x64.zip) | [SHA-256](https://github.com/carlitogwapito/mcpfs-windows/releases/download/v0.3.0/mcpfs-win-0.3.0-windows-x64.zip.sha256) | [Quick start](QUICKSTART.md) | [Architecture](docs/ARCHITECTURE.md) | [Contribute](CONTRIBUTING.md)
 
-An opt-in, driverless Rust port of the catalog, search, and on-demand metadata
-parts of [OpenAI MCPFS](https://github.com/openai/mcpfs). This is an independent
-implementation, not an official OpenAI port. The [upstream pin](UPSTREAM.json)
-identifies the reference source archive. The crate does not link the upstream
-runtime or port its Linux device ABI.
+Turn a Model Context Protocol (MCP) catalog into a folder of JSON files.
+Search tool descriptions, inspect resource links, or compare two snapshots.
+You can also share a verified snapshot with an MCP client without giving it
+permission to run the listed tools.
+
+This is an independent Rust implementation of the catalog features in
+[OpenAI MCPFS](https://github.com/openai/mcpfs), not an official OpenAI port.
+It does not mount a drive or require a driver. The
+[upstream pin](UPSTREAM.json) records the source used as a reference.
 
 ![A catalog goes from a public capture or offline import to a verified snapshot, then to local files or MCP stdio.](docs/assets/data-flow.svg)
 
@@ -29,7 +33,7 @@ fixtures; no Rust toolchain, credentials, or connection is needed. The
 | Command | Operation |
 | --- | --- |
 | demo | Build the embedded, offline example into a new folder. |
-| refresh | Collect OpenAI Docs metadata and build a separate, allowlisted generation. |
+| refresh | Capture the public OpenAI Docs catalog and create a new snapshot with the selected tools. |
 | verify | Check every declared file, reject extra files, and report the index SHA-256. |
 | diff | Show added, removed, and changed metadata between verified views of the same source. |
 | serve | Give one verified, hash-pinned view to an MCP client as read-only resources. |
@@ -129,8 +133,8 @@ The [Quick Start](QUICKSTART.md) gives the executable arguments.
 
 ## Windows Route
 
-- Let either IDE read the same approved metadata without a service,
-  WSL, driver, or mount. Leave tool actions with the existing native client.
+- Let different editors read the same catalog without a background service,
+  WSL, driver, or mount. Run tools through your existing MCP client instead.
 - Consider a true virtual folder only if a real caller needs lazy file-open
   hydration. [Microsoft ProjFS](https://learn.microsoft.com/en-us/windows/win32/projfs/projected-file-system)
   is a candidate for a fast local backing store. [WinFsp](https://winfsp.dev/doc/WinFsp-Tutorial/)

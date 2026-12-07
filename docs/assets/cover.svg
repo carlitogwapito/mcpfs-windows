@@ -1,31 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 354" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="418" viewBox="0 0 1200 418" role="img" aria-labelledby="title desc">
   <title id="title">MCPFS for Windows</title>
-  <desc id="desc">Catalog discovery and read-only resource sharing for Windows x64.</desc>
+  <desc id="desc">Inspect MCP catalogs as ordinary files. A local catalog contains catalog.json, tool descriptions, and resource links. No driver required.</desc>
   <defs>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0v28" fill="none" stroke="#96ACC1" stroke-opacity=".16"/>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#FAF6E8"/>
+      <stop offset="1" stop-color="#EBEBD4"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#D5E8B4" opacity=".19"/>
     </pattern>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#1E3429"/>
+      <stop offset="1" stop-color="#283C28"/>
+    </linearGradient>
+    <path id="folder" d="M1 5h7l3 3h10v12H1z"/>
   </defs>
-  <rect width="1180" height="354" rx="22" fill="#102238"/>
-  <path d="M779 0h379a22 22 0 0 1 22 22v310a22 22 0 0 1-22 22H720z" fill="url(#grid)"/>
-  <path d="M60 70h38" stroke="#FFBA64" stroke-width="4" stroke-linecap="round"/>
-  <text x="111" y="76" fill="#FFBA64" font-family="Consolas,monospace" font-size="16" letter-spacing="3">CATALOG WORKBENCH</text>
-  <text x="58" y="157" fill="#F4F8FC" font-family="'Segoe UI',sans-serif" font-size="64" font-weight="700">MCPFS for Windows</text>
-  <text x="62" y="210" fill="#BCD0E4" font-family="'Segoe UI',sans-serif" font-size="25">Discover and share verified MCP catalogs.</text>
-  <g font-family="Consolas,monospace" font-size="15" font-weight="700" letter-spacing="1">
-    <rect x="61" y="252" width="143" height="37" rx="18" fill="#283F54"/>
-    <text x="83" y="276" fill="#D9E7F4">WINDOWS X64</text>
-    <rect x="216" y="252" width="80" height="37" rx="18" fill="#283F54"/>
-    <text x="237" y="276" fill="#D9E7F4">RUST</text>
-    <rect x="308" y="252" width="122" height="37" rx="18" fill="#FFBA64"/>
-    <text x="328" y="276" fill="#102238">READ-ONLY</text>
+  <rect x=".5" y=".5" width="1199" height="417" rx="25" fill="url(#paper)" stroke="#D1D3B9"/>
+  <g font-family="Bahnschrift, Calibri, sans-serif" fill="#1C3024">
+    <text x="53" y="76" font-size="16" font-weight="700" letter-spacing="2.2">MCP CATALOGS, LOCALLY</text>
+    <text x="46" y="181" font-size="102" font-weight="800" letter-spacing="-4">MCPFS</text>
+    <text x="53" y="247" font-family="Georgia, serif" font-size="60" font-style="italic" letter-spacing="-1.4">for Windows</text>
+    <text x="54" y="304" font-size="28" fill="#3F5342">Inspect MCP catalogs as ordinary files.</text>
+    <path d="M53 335h440" stroke="#BABEA2"/>
+    <g font-family="Consolas, monospace" font-size="16" font-weight="700" letter-spacing=".8">
+      <text x="54" y="373">WINDOWS X64</text>
+      <circle cx="194" cy="368" r="3.5" fill="#B63F2D"/>
+      <text x="210" y="373">NO DRIVER REQUIRED</text>
+    </g>
   </g>
-  <g transform="translate(835 67)">
-    <path d="M2 129h18m220 0h20M27 37V20h17m172 0h17v17M27 221v17h17m172 0h17v-17" fill="none" stroke="#8AAECA" stroke-width="2" stroke-linecap="round"/>
-    <rect x="48" y="40" width="157" height="172" rx="15" fill="#1A344E" stroke="#648AA8" stroke-width="2"/>
-    <path d="M70 92v-9a8 8 0 0 1 8-8h35l10 10h49a8 8 0 0 1 8 8v58a8 8 0 0 1-8 8H78a8 8 0 0 1-8-8z" fill="#FFBA64"/>
-    <path d="M92 116h66m-66 15h43" stroke="#102238" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="175" cy="173" r="22" fill="#F4F8FC"/>
-    <path d="m166 173 6 6 11-12" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="596" y="46" width="550" height="338" rx="21" fill="#BFC7A8"/>
+  <rect x="588" y="37" width="550" height="338" rx="21" fill="url(#panel)"/>
+  <rect x="589" y="38" width="548" height="336" rx="20" fill="url(#dots)" stroke="#3B4F39"/>
+  <g font-family="Consolas, monospace">
+    <path d="M624 68h16v16h-16zM631 73l4 3-4 3" fill="none" stroke="#D9F0A1" stroke-width="1.5" stroke-linejoin="round"/>
+    <text x="653" y="82" font-size="16" font-weight="700" letter-spacing="1.8" fill="#EDF5D5">EXAMPLE SNAPSHOT</text>
+    <rect x="1002" y="60" width="101" height="32" rx="16" fill="#D9F0A1"/>
+    <text x="1052.5" y="81" text-anchor="middle" fill="#203622" font-size="13" font-weight="700">ON DISK</text>
+    <rect x="624" y="112" width="479" height="191" rx="12" fill="#F9F7EB"/>
+    <path d="M624 158h479M646 172v101m0-86h17m-17 39h17m-17 39h17" fill="none" stroke="#C7CEB1" stroke-width="1.5"/>
+    <use href="#folder" x="641" y="123" fill="#D5E9A8" stroke="#38543A" stroke-width="1.5"/>
+    <text x="680" y="143" font-size="18" fill="#263A2C" font-weight="700">demo-view/</text>
+    <path d="M677 178h10l5 5v13h-15zm10 0v5h5" fill="none" stroke="#AC4B33" stroke-width="1.5" stroke-linejoin="round"/>
+    <use href="#folder" x="674" y="214" fill="#D5E9A8" stroke="#38543A" stroke-width="1.5"/>
+    <use href="#folder" x="674" y="253" fill="#D5E9A8" stroke="#38543A" stroke-width="1.5"/>
+    <g fill="#263A2C" font-size="19">
+      <text x="712" y="194">catalog.json</text>
+      <text x="712" y="233">tools/</text>
+      <text x="712" y="272">resources/</text>
+    </g>
+    <g fill="#455C45" font-family="Bahnschrift, Calibri, sans-serif" font-size="17">
+      <text x="907" y="194">Catalog index</text>
+      <text x="907" y="233">Tool descriptions</text>
+      <text x="907" y="272">Resource links</text>
+    </g>
+    <path d="M625 329l7 6-7 6" fill="none" stroke="#D9F0A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="646" y="342" fill="#EEF3DD" font-size="19">mcpfs-win verify demo-view</text>
   </g>
 </svg>
