@@ -1,4 +1,4 @@
-use crate::{MAX_INPUT, Result, encode, hash, require_directory, write_new};
+use crate::{MAX_INPUT, Result, build_from_bytes, encode, hash, require_directory, write_new};
 use reqwest::blocking::{Client, RequestBuilder, Response};
 use reqwest::header::{ACCEPT, CONTENT_TYPE, HeaderValue};
 use serde::Serialize;
@@ -320,17 +320,20 @@ fn discover(connection: &mut Connection) -> Result<(Value, CaptureReceipt)> {
     Ok((capture, receipt))
 }
 
-pub fn capture_public_docs(output: &Path) -> Result<CaptureReceipt> {
+fn check_destination(output: &Path) -> Result<()> {
     let parent = output
         .parent()
         .filter(|path| !path.as_os_str().is_empty())
         .unwrap_or_else(|| Path::new("."));
     require_directory(parent)?;
     match fs::symlink_metadata(output) {
-        Ok(_) => return Err("capture path already exists; nothing was requested".into()),
-        Err(error) if error.kind() == ErrorKind::NotFound => {}
-        Err(error) => return Err(error.into()),
+        Ok(_) => Err("output path already exists; nothing was requested".into()),
+        Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+        Err(error) => Err(error.into()),
     }
+}
+
+fn capture_bytes() -> Result<(Vec<u8>, CaptureReceipt)> {
     let mut connection = Connection::new()?;
     let outcome = discover(&mut connection);
     let settled = connection.close()?;
@@ -341,7 +344,27 @@ pub fn capture_public_docs(output: &Path) -> Result<CaptureReceipt> {
     }
     receipt.session = settled;
     receipt.catalog_sha256 = hash(&bytes);
+    Ok((bytes, receipt))
+}
+
+pub fn capture_public_docs(output: &Path) -> Result<CaptureReceipt> {
+    check_destination(output)?;
+    let (bytes, receipt) = capture_bytes()?;
     write_new(output, &bytes)?;
+    Ok(receipt)
+}
+
+pub fn refresh_public_docs(generation: &Path) -> Result<CaptureReceipt> {
+    check_destination(generation)?;
+    let (capture, receipt) = capture_bytes()?;
+    let policy = encode(&json!({
+        "version":1, "source":SOURCE, "catalog_sha256":receipt.catalog_sha256,
+        "tools":["fetch_openai_doc","search_openai_docs"], "resources":[],
+    }))?;
+    fs::create_dir(generation)?;
+    write_new(&generation.join("capture.json"), &capture)?;
+    write_new(&generation.join("policy.json"), &policy)?;
+    build_from_bytes(&policy, &capture, &generation.join("view"))?;
     Ok(receipt)
 }
 

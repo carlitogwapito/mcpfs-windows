@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 354" role="img" aria-labelledby="title desc">
+  <title id="title">MCPFS for Windows</title>
+  <desc id="desc">Catalog discovery and read-only resource sharing for Windows x64.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0v28" fill="none" stroke="#96ACC1" stroke-opacity=".16"/>
+    </pattern>
+  </defs>
+  <rect width="1180" height="354" rx="22" fill="#102238"/>
+  <path d="M779 0h379a22 22 0 0 1 22 22v310a22 22 0 0 1-22 22H720z" fill="url(#grid)"/>
+  <path d="M60 70h38" stroke="#FFBA64" stroke-width="4" stroke-linecap="round"/>
+  <text x="111" y="76" fill="#FFBA64" font-family="Consolas,monospace" font-size="16" letter-spacing="3">CATALOG WORKBENCH</text>
+  <text x="58" y="157" fill="#F4F8FC" font-family="'Segoe UI',sans-serif" font-size="64" font-weight="700">MCPFS for Windows</text>
+  <text x="62" y="210" fill="#BCD0E4" font-family="'Segoe UI',sans-serif" font-size="25">Discover and share verified MCP catalogs.</text>
+  <g font-family="Consolas,monospace" font-size="15" font-weight="700" letter-spacing="1">
+    <rect x="61" y="252" width="143" height="37" rx="18" fill="#283F54"/>
+    <text x="83" y="276" fill="#D9E7F4">WINDOWS X64</text>
+    <rect x="216" y="252" width="80" height="37" rx="18" fill="#283F54"/>
+    <text x="237" y="276" fill="#D9E7F4">RUST</text>
+    <rect x="308" y="252" width="122" height="37" rx="18" fill="#FFBA64"/>
+    <text x="328" y="276" fill="#102238">READ-ONLY</text>
+  </g>
+  <g transform="translate(835 67)">
+    <path d="M2 129h18m220 0h20M27 37V20h17m172 0h17v17M27 221v17h17m172 0h17v-17" fill="none" stroke="#8AAECA" stroke-width="2" stroke-linecap="round"/>
+    <rect x="48" y="40" width="157" height="172" rx="15" fill="#1A344E" stroke="#648AA8" stroke-width="2"/>
+    <path d="M70 92v-9a8 8 0 0 1 8-8h35l10 10h49a8 8 0 0 1 8 8v58a8 8 0 0 1-8 8H78a8 8 0 0 1-8-8z" fill="#FFBA64"/>
+    <path d="M92 116h66m-66 15h43" stroke="#102238" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="175" cy="173" r="22" fill="#F4F8FC"/>
+    <path d="m166 173 6 6 11-12" fill="none" stroke="#102238" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

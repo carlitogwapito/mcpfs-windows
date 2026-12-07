@@ -8,6 +8,8 @@ use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 
 pub mod live;
+pub mod snapshot;
+pub mod stdio;
 
 pub type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
@@ -233,15 +235,27 @@ fn project<T: Serialize>(
 pub fn build_view(policy_path: &Path, catalog_path: &Path, output: &Path) -> Result<View> {
     let policy_bytes = read_limited(policy_path, MAX_INPUT)?;
     let capture_bytes = read_limited(catalog_path, MAX_INPUT)?;
-    let policy: Policy = serde_json::from_slice(&policy_bytes)?;
-    let catalog_hash = hash(&capture_bytes);
+    build_from_bytes(&policy_bytes, &capture_bytes, output)
+}
+
+pub fn build_demo(output: &Path) -> Result<View> {
+    build_from_bytes(
+        include_bytes!("../fixtures/policy.json"),
+        include_bytes!("../fixtures/catalog.json"),
+        output,
+    )
+}
+
+fn build_from_bytes(policy_bytes: &[u8], capture_bytes: &[u8], output: &Path) -> Result<View> {
+    let policy: Policy = serde_json::from_slice(policy_bytes)?;
+    let catalog_hash = hash(capture_bytes);
     if policy.version != VERSION
         || !valid_key(&policy.source)
         || catalog_hash != policy.catalog_sha256
     {
         return Err("policy version, source label or exact catalog pin does not match".into());
     }
-    let capture: Capture = serde_json::from_slice(&capture_bytes)?;
+    let capture: Capture = serde_json::from_slice(capture_bytes)?;
     if capture.version != VERSION || capture.source != policy.source {
         return Err("capture version or source label does not match the policy".into());
     }
@@ -335,7 +349,7 @@ pub fn build_view(policy_path: &Path, catalog_path: &Path, output: &Path) -> Res
         source: policy.source,
         upstream_commit: UPSTREAM_COMMIT.to_owned(),
         catalog_sha256: catalog_hash,
-        policy_sha256: hash(&policy_bytes),
+        policy_sha256: hash(policy_bytes),
         entries: Vec::with_capacity(pending.len()),
     };
     for (entry, bytes) in pending {
@@ -349,7 +363,11 @@ pub fn build_view(policy_path: &Path, catalog_path: &Path, output: &Path) -> Res
 
 pub fn load_view(root: &Path) -> Result<View> {
     require_directory(root)?;
-    let view: View = serde_json::from_slice(&read_limited(&root.join("catalog.json"), MAX_INPUT)?)?;
+    decode_view(&read_limited(&root.join("catalog.json"), MAX_INPUT)?)
+}
+
+fn decode_view(bytes: &[u8]) -> Result<View> {
+    let view: View = serde_json::from_slice(bytes)?;
     let identities: BTreeSet<_> = view
         .entries
         .iter()
@@ -399,6 +417,10 @@ pub fn read_entry(root: &Path, kind: Kind, id: &str) -> Result<Vec<u8>> {
         .find(|entry| entry.kind == kind && entry.id == id)
         .ok_or("that identity is not in this view")?;
     require_directory(&root.join(kind.directory()))?;
+    read_member(root, entry)
+}
+
+fn read_member(root: &Path, entry: &Entry) -> Result<Vec<u8>> {
     let bytes = read_limited(&root.join(entry.relative_path()), MAX_ITEM)?;
     if hash(&bytes) != entry.sha256 {
         return Err("projected entry hash mismatch; rebuild from the approved capture".into());

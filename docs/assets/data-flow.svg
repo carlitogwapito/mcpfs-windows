@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 418" role="img" aria-labelledby="title desc">
+  <title id="title">MCPFS read-only catalog data flow</title>
+  <desc id="desc">Capture or import metadata, select a hash-pinned snapshot, then read files or serve MCP resources.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="m1 1 6 3-6 3" fill="none" stroke="#426785" stroke-width="1.5" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1180" height="418" rx="19" fill="#F1F5F7" stroke="#CAD9E2"/>
+  <text x="43" y="56" fill="#28546F" font-family="Consolas,monospace" font-size="15" letter-spacing="2">HOW IT WORKS</text>
+  <text x="42" y="97" fill="#102238" font-family="'Segoe UI',sans-serif" font-size="32" font-weight="700">One snapshot. Two ways to read.</text>
+  <g fill="#FFFFFF" stroke="#D2DFE7">
+    <rect x="42" y="134" width="326" height="207" rx="13"/>
+    <rect x="427" y="134" width="326" height="207" rx="13"/>
+    <rect x="812" y="134" width="326" height="207" rx="13"/>
+  </g>
+  <g stroke="#426785" stroke-width="2.5" marker-end="url(#arrow)">
+    <path d="M378 238h37"/>
+    <path d="M763 238h37"/>
+  </g>
+  <g font-family="Consolas,monospace" font-size="15" font-weight="700" letter-spacing="2" fill="#28546F">
+    <text x="64" y="172">01 / ACQUIRE</text>
+    <text x="449" y="172">02 / VERIFY</text>
+    <text x="834" y="172">03 / CONSUME</text>
+  </g>
+  <g font-family="'Segoe UI',sans-serif" font-size="25" font-weight="700" fill="#102238">
+    <text x="64" y="220">Capture or import</text>
+    <text x="449" y="220">Pinned snapshot</text>
+    <text x="834" y="220">Files or MCP stdio</text>
+  </g>
+  <g font-family="'Segoe UI',sans-serif" font-size="19" fill="#3E596F">
+    <text x="64" y="257">Public catalog discovery</text>
+    <text x="64" y="283">or an approved offline input</text>
+    <text x="449" y="257">Explicit allowlist and</text>
+    <text x="449" y="283">SHA-256 verification</text>
+    <text x="834" y="257">Inspect the JSON files</text>
+    <text x="834" y="283">or serve read-only resources</text>
+  </g>
+  <rect x="63" y="310" width="79" height="5" rx="2.5" fill="#6389A8"/>
+  <rect x="448" y="310" width="79" height="5" rx="2.5" fill="#DF963D"/>
+  <rect x="833" y="310" width="79" height="5" rx="2.5" fill="#6389A8"/>
+  <text x="43" y="386" fill="#28546F" font-family="Consolas,monospace" font-size="15" letter-spacing="1">NO UPSTREAM TOOL CALLS / NO LISTENING PORT / NO AUTOMATIC IDE SETUP</text>
+</svg>

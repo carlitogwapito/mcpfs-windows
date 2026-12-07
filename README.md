@@ -1,4 +1,8 @@
-# MCPFS For Windows
+# MCPFS for Windows
+
+![MCPFS for Windows: discover, verify, and share approved catalog metadata.](docs/assets/cover.svg)
+
+[Download Windows x64](https://github.com/carlitogwapito/mcpfs-windows/releases/download/v0.3.0/mcpfs-win-0.3.0-windows-x64.zip) | [SHA-256](https://github.com/carlitogwapito/mcpfs-windows/releases/download/v0.3.0/mcpfs-win-0.3.0-windows-x64.zip.sha256) | [Quick start](QUICKSTART.md) | [Architecture](docs/ARCHITECTURE.md) | [Contribute](CONTRIBUTING.md)
 
 An opt-in, driverless Rust port of the catalog, search, and on-demand metadata
 parts of [OpenAI MCPFS](https://github.com/openai/mcpfs). This is an independent
@@ -6,22 +10,40 @@ implementation, not an official OpenAI port. The [upstream pin](UPSTREAM.json)
 identifies the reference source archive. The crate does not link the upstream
 runtime or port its Linux device ABI.
 
-    approved capture + exact hash + local allowlist
-                         |
-                 mcpfs-win build
-                         |
-            catalog.json + tools/ + resources/
-                         |
-                search, then read one entry
+![A catalog goes from a public capture or offline import to a verified snapshot, then to local files or MCP stdio.](docs/assets/data-flow.svg)
 
-## Use The Windows Slice
+## Start With The Windows ZIP
 
-From this project directory with an installed Windows Rust toolchain:
+Download and verify the archive, then extract it. In PowerShell, open the
+extracted folder and run:
+
+```powershell
+.\mcpfs-win.exe demo demo-view
+.\mcpfs-win.exe search demo-view keyword
+```
+
+Use a new folder name if `demo-view` already exists. The demo uses built-in
+fixtures; no Rust toolchain, credentials, or connection is needed. The
+[quick start](QUICKSTART.md) also covers live capture and client setup.
+
+| Command | Operation |
+| --- | --- |
+| demo | Build the embedded, offline example into a new folder. |
+| refresh | Collect OpenAI Docs metadata and build a separate, allowlisted generation. |
+| verify | Check every declared file, reject extra files, and report the index SHA-256. |
+| diff | Show added, removed, and changed metadata between verified views of the same source. |
+| serve | Give one verified, hash-pinned view to an MCP client as read-only resources. |
+
+## Build From Source
+
+For contributors, install Rust 1.90 or newer and the
+[Windows MSVC prerequisites](https://rust-lang.github.io/rustup/installation/windows-msvc.html).
+From the repository root:
 
 ```powershell
 cargo build --locked --jobs 1
 $out = 'scratch-demo-' + [guid]::NewGuid().ToString('N')
-.\target\debug\mcpfs-win.exe build .\fixtures\policy.json .\fixtures\catalog.json $out
+.\target\debug\mcpfs-win.exe demo $out
 .\target\debug\mcpfs-win.exe search $out 'keyword'
 .\target\debug\mcpfs-win.exe read $out tool search_public_docs
 ```
@@ -39,6 +61,11 @@ It negotiates MCP and lists tool and resource metadata, with an overall work
 deadline, pagination and size limits, no redirects, and no credentials.
 If the server assigns a session, the adapter settles it before publishing the
 capture. It does not call tools or fetch resource contents.
+
+Use `mcpfs-win refresh openai-docs <new-generation-folder>` to produce a receipt,
+the captured list, the two-tool public policy and a verified view in one step.
+The existing generation is never overwritten. Use the separate capture/build
+commands below if you want to select a different subset.
 
 ```powershell
 $out = 'scratch-live-' + [guid]::NewGuid().ToString('N')
@@ -75,14 +102,30 @@ the capture's exact SHA-256, and explicit tool names and resource URIs. It is
 an operator-reviewed file, not something generated or changed by MCPFS itself.
 Provenance binds local bytes, not the remote identity or authority of the caller.
 
-The build, search, and read commands operate offline. There is no credential
-intake, tool execution, mount, or automatic IDE registration. Paths
+The demo, build, search, read, verify, diff, and serve commands operate offline.
+There is no credential intake, upstream tool execution, mount, or automatic
+IDE registration. Paths
 are derived from identities as hex digests rather than copied from server
 names or URIs. Use only an owned local scratch parent, without concurrent
 external writers. The folder contains ordinary files, not kernel-enforced
 read-only media. Publication writes the catalog index last; a partial folder
 with no valid index must not be consumed. Rollback is to stop using the
 generated folder; no active settings or provider sessions need restoration.
+
+## Consume A Verified View In An MCP Client
+
+The `serve` command starts a foreground [MCP stdio server](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
+for one snapshot. It exposes [MCP resources](https://modelcontextprotocol.io/specification/2025-11-25/server/resources),
+not callable imports. The client can list the index and approved metadata
+files, then read individual resources by URI. Startup verifies the full
+directory and requires the expected index hash. The session uses only those
+verified bytes; a later file change does not alter it. Close the client's input
+stream to end the server process. There is no listening port.
+
+Clients that do not surface MCP resources can read the same JSON files
+directly. Only register the server through an approved project or client
+configuration; this project does not change settings in Codex or Antigravity.
+The [Quick Start](QUICKSTART.md) gives the executable arguments.
 
 ## Windows Route
 
@@ -98,6 +141,7 @@ generated folder; no active settings or provider sessions need restoration.
 
 Run `cargo test --locked --jobs 1`. The tests do not contact a live MCP server.
 Run the explicit public capture above for a live smoke test. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for scoped changes and useful first issues.
+[CONTRIBUTING.md](CONTRIBUTING.md) for scoped changes and useful first issues,
+or [troubleshooting](docs/TROUBLESHOOTING.md) if a command cannot proceed.
 
 Licensed under [Apache-2.0](LICENSE).
