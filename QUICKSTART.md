@@ -20,6 +20,10 @@ $out = 'demo-' + [guid]::NewGuid().ToString('N')
 .\mcpfs-win.exe read $out tool search_public_docs
 ```
 
+If Windows reports that `VCRUNTIME140.dll` is missing, install the
+[Microsoft Visual C++ Redistributable (x64)](https://aka.ms/vc14/vc_redist.x64.exe),
+then try the command again.
+
 To create a fresh view of the public OpenAI Docs catalog, run:
 
 ```powershell
