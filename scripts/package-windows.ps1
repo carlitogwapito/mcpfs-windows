@@ -1,17 +1,17 @@
 param(
     [Parameter(Mandatory = $true)]
-    [string]$Destination
+    [string]$Destination,
+    [ValidateSet('debug', 'release')]
+    [string]$Profile = 'debug'
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$exe = Join-Path $root 'target/debug/mcpfs-win.exe'
+$exe = Join-Path $root "target/$Profile/mcpfs-win.exe"
 $versionLine = Select-String -LiteralPath (Join-Path $root 'Cargo.toml') -Pattern '^version = "([0-9]+\.[0-9]+\.[0-9]+)"$' | Select-Object -First 1
 if (-not $versionLine) { throw 'Could not resolve the package version.' }
 $version = $versionLine.Matches[0].Groups[1].Value
-if ((& $exe --version) -cne "mcpfs-win $version" -or $LASTEXITCODE -ne 0) {
-    throw 'Build and verify the matching Windows executable before packaging.'
-}
+& (Join-Path $PSScriptRoot 'assert-public-executable.ps1') -Path $exe
 $reader = [IO.BinaryReader]::new([IO.File]::OpenRead($exe))
 try {
     if ($reader.ReadUInt16() -ne 0x5a4d) { throw 'Expected a Windows PE executable.' }
@@ -21,6 +21,9 @@ try {
         throw 'Expected a Windows x64 executable.'
     }
 } finally { $reader.Dispose() }
+if ((& $exe --version) -cne "mcpfs-win $version" -or $LASTEXITCODE -ne 0) {
+    throw 'Build and verify the matching Windows executable before packaging.'
+}
 
 $target = [IO.Path]::GetFullPath($Destination)
 $parent = Get-Item -LiteralPath (Split-Path -Parent $target)
