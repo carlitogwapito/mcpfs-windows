@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "source": "demo-docs",
+  "tools": {
+    "tools": [
+      {
+        "name": "search_public_docs",
+        "description": "Find public documentation by keyword.",
+        "inputSchema": {
+          "type": "object",
+          "properties": { "query": { "type": "string" } },
+          "required": ["query"],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "unapproved_write_example",
+        "description": "Synthetic entry deliberately excluded by the policy.",
+        "inputSchema": { "type": "object" }
+      }
+    ]
+  },
+  "resources": {
+    "resources": [
+      {
+        "uri": "docs://demo/mcp/overview",
+        "name": "MCP public documentation overview",
+        "mimeType": "text/markdown",
+        "description": "Resource reference only; no content is prefetched."
+      }
+    ]
+  }
+}

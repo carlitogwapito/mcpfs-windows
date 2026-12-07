@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "source": "demo-docs",
+  "catalog_sha256": "4c727dbc4f3e1926ec920140a4a8a8e7bb12bb661f9278d28db40402b21c6dfd",
+  "tools": ["search_public_docs"],
+  "resources": ["docs://demo/mcp/overview"]
+}

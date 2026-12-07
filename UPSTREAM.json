@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/openai/mcpfs",
+  "commit": "48b359f59fb58b7d679594d42dadaa205fd2e62c",
+  "tree": "7ace8418180bb80176659e8cd7c7913c61be76c0",
+  "archive": "upstream-openai-mcpfs-48b359f59fb58b7d679594d42dadaa205fd2e62c.zip",
+  "archive_url": "https://codeload.github.com/openai/mcpfs/zip/48b359f59fb58b7d679594d42dadaa205fd2e62c",
+  "archive_bytes": 139127,
+  "archive_sha256": "fa8723a5320bf4de4bbcb483f2db67c69bc8f6c27f337aa087fe2e8b22389989",
+  "verified_git_blobs": 55,
+  "github_signature_verified": false,
+  "acquisition": "Every archived file matched the pinned GitHub tree entry's byte count and Git blob hash. The retained ZIP was read back with SHA-256 after acquisition.",
+  "upstream_license": "Apache-2.0"
+}
