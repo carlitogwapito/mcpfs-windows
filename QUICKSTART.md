@@ -1,7 +1,9 @@
 # Windows Quick Start
 
-Use the Windows x64 archive and its SHA-256 checksum from the publisher.
-Check the archive's SHA-256 in PowerShell before extracting it:
+Download the Windows x64 ZIP and its SHA-256 checksum from
+[Latest Release](https://github.com/carlitogwapito/mcpfs-windows/releases/latest).
+Before extracting, compare the published checksum with the output below.
+Use the filename of the ZIP you downloaded:
 
 ```powershell
 Get-FileHash -Algorithm SHA256 .\mcpfs-win-0.3.1-windows-x64.zip
