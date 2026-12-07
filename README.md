@@ -2,7 +2,7 @@
 
 ![MCPFS for Windows: inspect MCP catalogs as ordinary files.](docs/assets/cover.svg)
 
-[Download Windows x64](https://github.com/carlitogwapito/mcpfs-windows/releases/download/v0.3.1/mcpfs-win-0.3.1-windows-x64.zip) | [SHA-256](https://github.com/carlitogwapito/mcpfs-windows/releases/download/v0.3.1/mcpfs-win-0.3.1-windows-x64.zip.sha256) | [Quick start](QUICKSTART.md) | [Architecture](docs/ARCHITECTURE.md) | [Contribute](CONTRIBUTING.md)
+[Latest Release](https://github.com/carlitogwapito/mcpfs-windows/releases/latest) | [Download Windows x64](https://github.com/carlitogwapito/mcpfs-windows/releases/download/v0.3.1/mcpfs-win-0.3.1-windows-x64.zip) | [SHA-256](https://github.com/carlitogwapito/mcpfs-windows/releases/download/v0.3.1/mcpfs-win-0.3.1-windows-x64.zip.sha256) | [Quick start](QUICKSTART.md) | [Architecture](docs/ARCHITECTURE.md) | [Contribute](CONTRIBUTING.md)
 
 Turn a Model Context Protocol (MCP) catalog into a folder of JSON files.
 Search tool descriptions, inspect resource links, or compare two snapshots.
